@@ -1,0 +1,275 @@
+{
+  "generatedAt": 1798040517805,
+  "reports": [
+    {
+      "provider": "anthropic",
+      "fetchedAt": 1798040505499,
+      "limits": [
+        {
+          "id": "anthropic:7d",
+          "label": "Claude 7 Day",
+          "scope": {
+            "provider": "anthropic",
+            "windowId": "7d",
+            "shared": true
+          },
+          "window": {
+            "id": "7d",
+            "label": "7 Day",
+            "durationMs": 604800000,
+            "resetsAt": 1798185600000
+          },
+          "amount": {
+            "used": 38,
+            "limit": 100,
+            "remaining": 62,
+            "usedFraction": 0.38,
+            "remainingFraction": 0.62,
+            "unit": "percent"
+          },
+          "status": "ok"
+        },
+        {
+          "id": "anthropic:7d:fable",
+          "label": "Claude 7 Day (Fable)",
+          "scope": {
+            "provider": "anthropic",
+            "windowId": "7d",
+            "tier": "fable"
+          },
+          "window": {
+            "id": "7d",
+            "label": "7 Day",
+            "durationMs": 604800000,
+            "resetsAt": 1798185600000
+          },
+          "amount": {
+            "used": 5,
+            "limit": 100,
+            "remaining": 95,
+            "usedFraction": 0.05,
+            "remainingFraction": 0.95,
+            "unit": "percent"
+          },
+          "status": "ok"
+        }
+      ],
+      "metadata": {
+        "accountId": "aaaa1111-0000-4000-8000-000000000001",
+        "email": "first@example.com",
+        "orgId": "org-7",
+        "orgName": "first",
+        "endpoint": "https://api.anthropic.com/api/oauth/usage",
+        "inactiveSharedGates": [
+          "5h"
+        ],
+        "subscriptionPlan": "Max 20x",
+        "fastMode": false,
+        "spendOnly": false,
+        "headersUpdatedAt": 1798040505499,
+        "credentialId": 7
+      },
+      "resetCredits": {
+        "availableCount": 1,
+        "redeemableCount": 1,
+        "nextCreditId": "launch-2610-fable-6mo",
+        "eligible": true,
+        "credits": [
+          {
+            "id": "full-reset-2612",
+            "title": "One full limit reset (December 2026)",
+            "program": "cedar_ember",
+            "remainingCount": 0,
+            "usable": false,
+            "requiresLimit": false,
+            "clears": [
+              "anthropic:7d",
+              "anthropic:7d:fable",
+              "anthropic:reset:seven_day_oauth_apps",
+              "anthropic:reset:seven_day_cowork"
+            ],
+            "blocking": [],
+            "usedFractions": {
+              "anthropic:7d": 0.38,
+              "anthropic:7d:fable": 0.05
+            },
+            "grantedAt": "2026-12-21T19:00:00.000Z",
+            "expiresAt": "2026-12-25T07:59:00.000Z",
+            "status": "redeemed"
+          },
+          {
+            "id": "launch-2610-fable",
+            "title": "New model launch: one Fable reset for Max, Team Premium and Enterprise Premium",
+            "program": "cedar_ember",
+            "remainingCount": 0,
+            "usable": false,
+            "requiresLimit": false,
+            "clears": [
+              "anthropic:7d:fable"
+            ],
+            "blocking": [],
+            "usedFractions": {
+              "anthropic:7d:fable": 0.05,
+              "anthropic:7d": 0.38
+            },
+            "grantedAt": "2026-11-09T18:00:00.000Z",
+            "expiresAt": "2027-03-09T07:59:00.000Z",
+            "status": "redeemed"
+          },
+          {
+            "id": "launch-2610-fable-6mo",
+            "title": "New model launch: one more Fable reset at 6 months' tenure",
+            "program": "cedar_ember",
+            "remainingCount": 1,
+            "usable": true,
+            "requiresLimit": false,
+            "clears": [
+              "anthropic:7d:fable"
+            ],
+            "blocking": [],
+            "usedFractions": {
+              "anthropic:7d:fable": 0.05,
+              "anthropic:7d": 0.38
+            },
+            "grantedAt": "2026-11-09T18:00:00.000Z",
+            "expiresAt": "2027-03-09T07:59:00.000Z",
+            "status": "available"
+          }
+        ]
+      },
+      "policy": {
+        "priority": 10,
+        "reservePct": 0,
+        "reserveSource": "override",
+        "state": "eligible",
+        "remainingPct": 62
+      }
+    },
+    {
+      "provider": "anthropic",
+      "fetchedAt": 1798040381003,
+      "limits": [
+        {
+          "id": "anthropic:7d",
+          "label": "Claude 7 Day",
+          "scope": {
+            "provider": "anthropic",
+            "windowId": "7d",
+            "shared": true
+          },
+          "window": {
+            "id": "7d",
+            "label": "7 Day",
+            "durationMs": 604800000,
+            "resetsAt": 1798387200000
+          },
+          "amount": {
+            "used": 2,
+            "limit": 100,
+            "remaining": 98,
+            "usedFraction": 0.02,
+            "remainingFraction": 0.98,
+            "unit": "percent"
+          },
+          "status": "ok"
+        },
+        {
+          "id": "anthropic:7d:fable",
+          "label": "Claude 7 Day (Fable)",
+          "scope": {
+            "provider": "anthropic",
+            "windowId": "7d",
+            "tier": "fable"
+          },
+          "window": {
+            "id": "7d",
+            "label": "7 Day",
+            "durationMs": 604800000,
+            "resetsAt": 1798387200000
+          },
+          "amount": {
+            "used": 2,
+            "limit": 100,
+            "remaining": 98,
+            "usedFraction": 0.02,
+            "remainingFraction": 0.98,
+            "unit": "percent"
+          },
+          "status": "ok"
+        }
+      ],
+      "metadata": {
+        "endpoint": "https://api.anthropic.com/api/oauth/usage",
+        "accountId": "bbbb2222-0000-4000-8000-000000000002",
+        "email": "second@example.com",
+        "orgId": "org-8",
+        "inactiveSharedGates": [
+          "5h"
+        ],
+        "subscriptionPlan": "Max 20x",
+        "fastMode": false,
+        "spendOnly": false,
+        "orgName": "second",
+        "credentialId": 8
+      },
+      "resetCredits": {
+        "availableCount": 1,
+        "redeemableCount": 1,
+        "nextCreditId": "full-reset-2612",
+        "eligible": true,
+        "credits": [
+          {
+            "id": "full-reset-2612",
+            "title": "One full limit reset (December 2026)",
+            "program": "cedar_ember",
+            "remainingCount": 1,
+            "usable": true,
+            "requiresLimit": false,
+            "clears": [
+              "anthropic:7d",
+              "anthropic:7d:fable",
+              "anthropic:reset:seven_day_oauth_apps",
+              "anthropic:reset:seven_day_cowork"
+            ],
+            "blocking": [],
+            "usedFractions": {
+              "anthropic:7d": 0.02,
+              "anthropic:7d:fable": 0.02
+            },
+            "grantedAt": "2026-12-21T19:00:00.000Z",
+            "expiresAt": "2026-12-25T07:59:00.000Z",
+            "status": "available"
+          }
+        ]
+      },
+      "policy": {
+        "priority": 1,
+        "reservePct": 0,
+        "reserveSource": "override",
+        "state": "eligible",
+        "remainingPct": 98
+      }
+    }
+  ],
+  "accountsWithoutUsage": [],
+  "disabledCredentials": [],
+  "capacity": {
+    "anthropic": [
+      {
+        "window": "7d",
+        "durationMs": 604800000,
+        "accounts": 2,
+        "usedAccounts": 0.4,
+        "remainingAccounts": 1.6
+      },
+      {
+        "window": "7d",
+        "durationMs": 604800000,
+        "meter": "fable",
+        "accounts": 2,
+        "usedAccounts": 0.07,
+        "remainingAccounts": 1.93
+      }
+    ]
+  }
+}

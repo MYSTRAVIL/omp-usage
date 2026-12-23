@@ -1,0 +1,39 @@
+{
+  "name": "@mystravil/omp-usage",
+  "version": "0.1.0",
+  "description": "One set of rules for showing oh-my-pi plan usage: figures, names, order, thresholds, pace and resets.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MYSTRAVIL/omp-usage.git"
+  },
+  "keywords": ["oh-my-pi", "omp", "usage", "rate-limits"],
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./node": {
+      "import": { "types": "./dist/node.d.ts", "default": "./dist/node.js" },
+      "require": { "types": "./dist/node.d.cts", "default": "./dist/node.cjs" }
+    }
+  },
+  "typesVersions": { "*": { "node": ["./dist/node.d.cts"] } },
+  "files": ["dist", "CHANGELOG.md"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "test": "tsc --noEmit && bun test",
+    "consumer": "bun scripts/consumer.ts"
+  },
+  "trustedDependencies": [],
+  "devDependencies": {
+    "@types/bun": "1.4.2",
+    "typescript": "^5.9.0"
+  }
+}
