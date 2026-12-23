@@ -74,7 +74,7 @@ export interface AccountFact {
   size?: number;
   /** When omp fetched the reading. */
   fetchedAt?: number;
-  /** When omp last served a request from this account. omp drops it at each full fetch: see `carryServed`. */
+  /** When omp last served a request from this account. omp drops it at each full fetch: see `carryOver`. */
   servedAt?: number;
   limits: LimitFact[];
   resets: ResetFact[];
@@ -275,14 +275,25 @@ export function parseUsage(json: string, options: ParseOptions = {}): AccountFac
 }
 
 /**
- * `next` with the `servedAt` that `previous` knew. omp reports it only until its next full fetch, so
- * without this the in-use mark would flicker off every few minutes.
+ * `next`, with what only `previous` knew about the same accounts:
+ * - `servedAt`: omp reports it only until its next full fetch, so without this the in-use mark would
+ *   flicker off every few minutes.
+ * - the limits, when the new report has none (its fetch failed): the last reading stays and goes stale.
+ *
+ * An account missing from `next` is gone. When a whole run of omp fails, keep `previous` as it is.
  */
-export function carryServed(previous: readonly AccountFact[], next: readonly AccountFact[]): AccountFact[] {
-  const served = new Map(previous.map((a) => [a.id, a.servedAt]));
+export function carryOver(previous: readonly AccountFact[], next: readonly AccountFact[]): AccountFact[] {
+  const known = new Map(previous.map((a) => [a.id, a]));
   return next.map((a) => {
-    const before = served.get(a.id);
-    return before !== undefined && before > (a.servedAt ?? 0) ? { ...a, servedAt: before } : a;
+    const before = known.get(a.id);
+    if (!before) return a;
+    const servedAt = Math.max(before.servedAt ?? 0, a.servedAt ?? 0);
+    const { fetchedAt: _failed, ...identity } = a;
+    const reading: AccountFact =
+      a.limits.length || !before.limits.length
+        ? a
+        : { ...identity, limits: before.limits, resets: before.resets, ...(before.fetchedAt !== undefined ? { fetchedAt: before.fetchedAt } : {}) };
+    return servedAt ? { ...reading, servedAt } : reading;
   });
 }
 

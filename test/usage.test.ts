@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { type AccountFact, carryServed, formatClock, formatSpan, type LimitFact, parseUsage, viewUsage } from "../src/index.js";
+import { type AccountFact, carryOver, formatClock, formatSpan, type LimitFact, parseUsage, viewUsage } from "../src/index.js";
 import { readAccountExtras } from "../src/node.js";
 import real from "./fixtures/two-accounts.json" with { type: "json" };
 
@@ -192,10 +192,18 @@ test("saved resets: only a count, spent and expired ones, and the limit one woul
 
 test("the in-use mark outlives omp's next full fetch, then goes", () => {
   const before = [account("a", [limit("Week", 0.1, 0.5)], { servedAt: NOW })];
-  const after = carryServed(before, [account("a", [limit("Week", 0.1, 0.5)])]);
+  const after = carryOver(before, [account("a", [limit("Week", 0.1, 0.5)])]);
   const inUse = (now: number) => week(after, now).accounts[0]?.inUse;
   expect(inUse(NOW + 14 * MINUTE)).toBe(true);
   expect(inUse(NOW + 16 * MINUTE)).toBe(false);
+});
+
+test("a report without limits keeps the account's last reading, which goes stale; a missing account is gone", () => {
+  const before = [account("a", [limit("Week", 0.4, 0.5)]), account("b", [limit("Week", 0.1, 0.5)])];
+  const after = carryOver(before, [account("a", [], { fetchedAt: NOW + 20 * MINUTE })]);
+  expect(after).toHaveLength(1);
+  expect(week(after, NOW + 20 * MINUTE).total).toMatchObject({ percent: 40, stale: true });
+  expect(carryOver([account("a", [])], [account("a", [])])[0]?.limits).toEqual([]);
 });
 
 test("providers are sorted by name, and one without readings stays without limits", () => {

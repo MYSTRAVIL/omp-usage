@@ -25,7 +25,8 @@ for (const provider of viewUsage(facts, Date.now())) {
 - The main entry runs in a browser. `@mystravil/omp-usage/node` reads files and needs Node or Bun.
 - ES modules and CommonJS both work.
 - `omp usage --json --redact` works too. No fact holds a full email address.
-- Pass each new reading through `carryServed(previous, next)`, or the in-use mark flickers.
+- Pass each new reading through `carryOver(previous, next)`. It keeps the in-use mark steady and keeps an
+  account's last reading when its new report is empty.
 
 ## Rules
 
