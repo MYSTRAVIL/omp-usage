@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 
 // Never public, as git pathspecs: agent memory and the maintainer's agent instructions (they name the
 // private host), audit reports (they describe defects of private projects) and maintenance lists.
-const PRIVATE = ["memory", "CLAUDE.md", "docs/audit-*.md", "docs/todos.md", "docs/omp-update-todos.md"];
+const PRIVATE = ["memory", "CLAUDE.md", "docs/audit-*.md", "docs/todos.md", "docs/omp-update-todos.md", "docs/plans"];
 // Personal identifiers that must not reach a public commit: the private Git host, local paths,
 // the personal mail address and private network addresses.
 const IDENTIFIERS = [

@@ -16,7 +16,7 @@ function run(cmd: string[]): string {
 
 test("the public snapshot leaves out agent memory, audit reports and maintenance lists", () => {
   const published = ["README.md", "docs/specs/design.md", "scripts/public-snapshot.ts"];
-  const withheld = ["CLAUDE.md", "memory/MEMORY.md", "docs/audit-2026-12-23.md", "docs/todos.md", "docs/omp-update-todos.md"];
+  const withheld = ["CLAUDE.md", "memory/MEMORY.md", "docs/audit-2026-12-23.md", "docs/todos.md", "docs/omp-update-todos.md", "docs/plans/plan.md"];
   for (const path of [...published, ...withheld]) {
     mkdirSync(dirname(join(repo, path)), { recursive: true });
     writeFileSync(join(repo, path), `${path}\n`);
