@@ -142,6 +142,7 @@ test("after its reset an account shows no old figure and counts as empty in the 
   expect(view.accounts[0]?.verdict).toBeUndefined();
   expect(view.total).toMatchObject({ percent: 20, resetDue: false, resetsAt: NOW + 3.5 * DAY });
   expect(week([passed]).total.resetDue).toBe(true);
+  expect(week([passed, { ...passed, id: "b" }]).total).toMatchObject({ resetDue: true, resetsIn: "reset due" });
 });
 
 test("a limit without a window has a percent and no verdict until it is used up", () => {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- A `total` says "reset due" when all its accounts are past their reset.
+
 ## 0.3.1
 
 - A limit's `total` has an `age` when the readings of all its accounts are out of date.

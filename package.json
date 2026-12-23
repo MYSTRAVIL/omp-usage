@@ -1,6 +1,6 @@
 {
   "name": "@mystravil/omp-usage",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "One set of rules for showing oh-my-pi plan usage: figures, names, order, thresholds, pace and resets.",
   "license": "MIT",
   "type": "module",
