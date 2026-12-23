@@ -110,6 +110,10 @@ test("one used-up account does not make the total used up", () => {
   expect(view.accounts[0]?.tone).toBe("full");
 });
 
+test("half a point rounds up, float noise or not", () => {
+  expect(week([account("a", [limit("Week", 0.05, 0.5)]), account("b", [limit("Week", 0.02, 0.5)])]).total.percent).toBe(4);
+});
+
 test("weights: measured sizes, else plans, else equal, and never a mix", () => {
   const total = (a: Partial<AccountFact>, b: Partial<AccountFact>) => week([account("a", [limit("Week", 1, 0.5)], a), account("b", [limit("Week", 0, 0.5)], b)]).total.percent;
   expect(total({ size: 300 }, { size: 100 })).toBe(75);
@@ -190,6 +194,12 @@ test("saved resets: only a count, spent and expired ones, and the limit one woul
   expect(at(NOW + 3 * DAY)?.limits[0]?.total.canReset).toBe(false);
 });
 
+test("a saved reset names a limit that only another account reports", () => {
+  const holder = account("b", [limit("Week", 0.1, 0.5)], { resets: [{ count: 1, clears: ["Week", "Fable week", "unknown"] }] });
+  const other = account("a", [limit("Week", 0.1, 0.6), limit("Fable week", 0.1, 0.6)]);
+  expect(viewUsage([other, holder], NOW)[0]?.savedResets[0]?.clears).toBe("Week + Fable week");
+});
+
 test("the in-use mark outlives omp's next full fetch, then goes", () => {
   const before = [account("a", [limit("Week", 0.1, 0.5)], { servedAt: NOW })];
   const after = carryOver(before, [account("a", [limit("Week", 0.1, 0.5)])]);
@@ -225,6 +235,8 @@ test("spans and clock times", () => {
   expect(clock(noon + 45 * HOUR, "en-US")).toBe("Fri 9 AM");
   expect(clock(noon + 45 * HOUR, "de-DE")).toMatch(/^Fr 0?9:00$/);
   expect(clock(noon + 76 * DAY, "en-US")).toBe("Mar 9");
+  const own = { locale: "en-US", time: () => "14:05", date: () => "2027-03-09" };
+  expect([formatClock(noon + 45 * HOUR, noon, own), formatClock(noon + 76 * DAY, noon, own)]).toEqual(["Fri 14:05", "2027-03-09"]);
 });
 
 test("names and sizes come from files beside omp's, and broken or old ones count as missing", () => {

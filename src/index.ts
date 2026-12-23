@@ -396,18 +396,30 @@ export function formatSpan(ms: number): string {
   return `${minutes}m`;
 }
 
+/** How `formatClock` writes. An app with a date and time setting of its own passes `time` and `date`. */
+export interface ClockFormat {
+  /** For what `time` and `date` do not cover. Default: the system's. */
+  locale?: string;
+  time?: (at: Date) => string;
+  date?: (at: Date) => string;
+}
+
 /** Local time of `at`: "6:34 PM" today, "Fri 9 AM" within a week, "Mar 9" later. */
-export function formatClock(at: number, now: number, locale?: string): string {
+export function formatClock(at: number, now: number, format: string | ClockFormat = {}): string {
+  const { locale, time: writeTime, date: writeDate } = typeof format === "string" ? { locale: format } : format;
   const date = new Date(at);
-  if (Math.abs(at - now) > 7 * DAY) return date.toLocaleDateString(locale, { month: "short", day: "numeric" });
+  if (Math.abs(at - now) > 7 * DAY) return writeDate ? writeDate(date) : date.toLocaleDateString(locale, { month: "short", day: "numeric" });
   const twelveHour = new Intl.DateTimeFormat(locale, { hour: "numeric" }).resolvedOptions().hour12;
-  const clock = date.toLocaleTimeString(locale, { hour: "numeric", ...(twelveHour && date.getMinutes() === 0 ? {} : { minute: "2-digit" }) });
+  const clock = writeTime
+    ? writeTime(date)
+    : date.toLocaleTimeString(locale, { hour: "numeric", ...(twelveHour && date.getMinutes() === 0 ? {} : { minute: "2-digit" }) });
   return date.toDateString() === new Date(now).toDateString() ? clock : `${date.toLocaleDateString(locale, { weekday: "short" })} ${clock}`;
 }
 
 /** Whole percent. 100 is kept for a limit that is really gone. */
 function printPercent(used: number, full: boolean): number {
-  return full || used >= 1 ? 100 : Math.min(99, Math.round(used * 100));
+  // The mean of 5% and 2% comes out as 3.4999…: clear the float noise before rounding.
+  return full || used >= 1 ? 100 : Math.min(99, Math.round(Number((used * 100).toPrecision(12))));
 }
 
 // How many Pro weeks one week of a Claude plan holds.
@@ -607,7 +619,8 @@ export function viewUsage(facts: readonly AccountFact[], now: number, options: V
           account.resets
             .filter((r) => r.expiresAt === undefined || r.expiresAt > now)
             .map((r): SavedReset => {
-              const cleared = labels.filter((label) => account.limits.some((l) => l.label === label && r.clears?.includes(l.id)));
+              // By id over all accounts: an account may not report a limit its reset clears.
+              const cleared = labels.filter((label) => byLabel.get(label)?.some(({ limit }) => r.clears?.includes(limit.id)));
               return {
                 accountId: account.id,
                 account: names.get(account) ?? "",

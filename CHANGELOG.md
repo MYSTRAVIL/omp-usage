@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- `formatClock` takes an app's own way to write times and dates.
+- A saved reset names every limit it clears, also one that only another account of the provider reports.
+- The mean of 5% and 2% prints as 4%, not 3%.
+
 ## 0.2.0
 
 - `carryServed` is now `carryOver`. It also keeps an account's last limits when a new report has none.
