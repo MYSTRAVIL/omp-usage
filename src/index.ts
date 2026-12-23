@@ -338,8 +338,8 @@ export interface AccountMeter extends Meter {
 /** One limit over all accounts of a provider that have it. */
 export interface LimitView {
   label: string;
-  /** All accounts together, weighted by how much each holds. */
-  total: Meter;
+  /** All accounts together, weighted by how much each holds. `age`: of its newest reading, when all are out of date. */
+  total: Meter & { age?: string };
   /** One per account, soonest reset first. */
   accounts: AccountMeter[];
 }
@@ -590,7 +590,10 @@ export function viewUsage(facts: readonly AccountFact[], now: number, options: V
         const total = readings.length === 1 && first ? first : combine(readings, members.map((m) => weights.get(m.account) ?? 1));
         return {
           label,
-          total: meter(total, now, warnPercent),
+          total: {
+            ...meter(total, now, warnPercent),
+            ...(total.stale ? { age: formatSpan(now - Math.max(...members.map((m) => m.account.fetchedAt ?? now))) } : {}),
+          },
           accounts: members.map(({ account }, i) => ({
             ...meter(readings[i] ?? total, now, warnPercent),
             accountId: account.id,

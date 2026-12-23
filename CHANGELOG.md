@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- A limit's `total` has an `age` when the readings of all its accounts are out of date.
+
 ## 0.3.0
 
 - `formatClock` takes an app's own way to write times and dates.

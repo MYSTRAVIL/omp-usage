@@ -128,7 +128,10 @@ test("an old reading gives its age and no verdict; the total keeps one while an 
   expect(view.accounts[1]).toMatchObject({ stale: true, age: "40m", percent: 10 });
   expect(view.accounts[1]?.verdict).toBeUndefined();
   expect(view.total.stale).toBe(false);
+  expect(view.total.age).toBeUndefined();
   expect(week([old]).total.verdict).toBeUndefined();
+  const older = account("a", [limit("Week", 0.4, 0.7)], { fetchedAt: NOW - 90 * MINUTE });
+  expect(week([older, old]).total).toMatchObject({ stale: true, age: "40m" });
   expect(week([account("a", [limit("Week", 0.4, 0.7)], { fetchedAt: NOW - 15 * MINUTE })]).total.stale).toBe(false);
 });
 
